@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#4F46E5">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234F46E5'/><text y='73' x='50' text-anchor='middle' font-size='60' fill='%23fff' font-family='sans-serif'>考</text></svg>">
+<title>你适合考研吗？｜考研适配度测评</title>
+<meta name="description" content="18 道题，3 分钟，从目标、自律、心态、基础、时间、支持六个维度测出你的考研适配度。全程本地运算，不收集任何作答数据。">
+<!-- 分享卡片：部署拿到域名后，把 og:image 换成绝对地址，例如 https://你的域名/assets/og-cover.png -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="你适合考研吗？｜18 道题测出你的考研适配度">
+<meta property="og:description" content="从目标、自律、心态、基础、时间、支持六个维度，3 分钟看看你适不适合考研。">
+<meta property="og:image" content="https://1768629841-spec.github.io/kaoyanshidu/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ============ 封面 ============ -->
+  <section class="screen is-active" id="screenIntro">
+    <div class="card intro-card">
+      <span class="pill">考研适配度测评</span>
+      <h1 class="intro-title">你适合考研吗？</h1>
+      <p class="intro-sub">18 道题，3 分钟。从目标、自律、心态、基础、时间、支持六个维度，看看你现在的状态，够不够撑起一场考研。</p>
+
+      <div class="intro-meta">
+        <div class="meta-item"><strong>18</strong><span>道题</span></div>
+        <div class="meta-item"><strong>≈3</strong><span>分钟</span></div>
+        <div class="meta-item"><strong>6</strong><span>个维度</span></div>
+      </div>
+
+      <ul class="dim-preview" id="dimPreview"></ul>
+
+      <button class="btn btn--primary" id="btnStart">开始测评</button>
+      <button class="btn btn--ghost is-hidden" id="btnResume">继续上次答题（第 <span id="resumeNum">1</span> 题）</button>
+
+      <p class="disclaimer">本测评全程在你的浏览器本地完成，不收集、不上传任何作答数据。结果仅供自我参考，不构成升学或专业建议。</p>
+    </div>
+  </section>
+
+  <!-- ============ 答题 ============ -->
+  <section class="screen" id="screenQuiz">
+    <div class="quiz-top">
+      <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="progress-text"><span id="qIndex">1</span><i>/</i><span id="qTotal">18</span></div>
+    </div>
+
+    <div class="card quiz-card">
+      <span class="pill pill--dim" id="qDim">目标动机</span>
+      <h2 class="q-text" id="qText"></h2>
+      <div class="options" id="options"></div>
+    </div>
+
+    <button class="btn btn--ghost btn--back" id="btnBack">← 上一题</button>
+  </section>
+
+  <!-- ============ 结果 ============ -->
+  <section class="screen" id="screenResult">
+    <div class="card result-card">
+
+      <div class="score-ring">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="ring-track" cx="100" cy="100" r="86"></circle>
+          <circle class="ring-value" id="ringValue" cx="100" cy="100" r="86"></circle>
+        </svg>
+        <div class="score-center">
+          <strong id="scoreNum">0</strong>
+          <span>适配度</span>
+        </div>
+      </div>
+
+      <div class="level-badge" id="levelBadge">
+        <span class="level-key" id="levelKey">A</span>
+        <div>
+          <h2 class="level-title" id="levelTitle"></h2>
+          <p class="level-sub" id="levelSub"></p>
+        </div>
+      </div>
+
+      <p class="level-desc" id="levelDesc"></p>
+
+      <h3 class="section-title">六维得分</h3>
+      <div class="dims" id="dimsList"></div>
+
+      <h3 class="section-title">你的优势</h3>
+      <div class="tags" id="strengthTags"></div>
+
+      <h3 class="section-title">需要留意</h3>
+      <div class="tags tags--warn" id="weakTags"></div>
+
+      <h3 class="section-title">给你的建议</h3>
+      <ol class="advice" id="adviceList"></ol>
+
+      <div class="result-actions">
+        <button class="btn btn--primary" id="btnExport">保存结果长图</button>
+        <button class="btn btn--ghost" id="btnRestart">重新测一次</button>
+      </div>
+
+      <p class="disclaimer">结果由本地算法生成，仅供参考，不构成任何升学、心理或专业建议。</p>
+    </div>
+  </section>
+
+</div>
+
+<canvas id="shareCanvas" class="is-hidden"></canvas>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
